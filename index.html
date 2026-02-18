@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای اسرا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
+body{
+height:100vh;
+background:radial-gradient(circle at top,#1a001f,#000);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+}
+
+/* نور ملایم بک */
+body::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,rgba(255,0,120,.15),transparent 70%);
+filter:blur(80px);
+animation:glow 6s infinite alternate;
+}
+@keyframes glow{
+from{transform:translateY(-20px)}
+to{transform:translateY(20px)}
+}
+
+#overlay{
+position:absolute;
+inset:0;
+background:#000c;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:22px;
+cursor:pointer;
+z-index:10;
+transition:.6s;
+letter-spacing:1px;
+}
+
+.chat-container{
+width:400px;
+height:680px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(30px);
+border-radius:35px;
+box-shadow:0 0 80px rgba(255,0,120,0.25);
+padding:25px;
+display:flex;
+flex-direction:column;
+opacity:0;
+transform:scale(.9);
+transition:.8s;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.chat-container.active{
+opacity:1;
+transform:scale(1);
+}
+
+.photo-wrapper{
+display:flex;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.photo-wrapper img{
+width:100%;
+border-radius:25px;
+opacity:0;
+filter:blur(15px);
+transition:1.5s ease;
+box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+.photo-wrapper img.show{
+opacity:1;
+filter:blur(0);
+}
+
+.messages{
+flex:1;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.message{
+align-self:flex-end;
+max-width:80%;
+background:linear-gradient(135deg,#ff2f92,#ff6ec7);
+padding:14px 18px;
+border-radius:25px;
+border-bottom-right-radius:8px;
+font-size:14px;
+line-height:1.9;
+opacity:0;
+transform:translateY(10px);
+transition:.5s;
+}
+
+.message.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.signature{
+text-align:center;
+margin-top:10px;
+font-weight:700;
+letter-spacing:4px;
+opacity:.4;
+}
+
+.typing{
+width:60px;height:30px;border-radius:20px;
+background:rgba(255,255,255,.1);
+display:flex;justify-content:center;align-items:center;
+gap:5px;align-self:flex-end;
+}
+.dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1.5s infinite}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="overlay">برای دیدن پیام مخصوصت کلیک کن</div>
+
+<div class="chat-container" id="chatBox">
+<div class="photo-wrapper">
+<img id="mainPhoto" src="https://i.ibb.co/VYxKz36V/d480f21d-ab4f-44a4-a38c-412596375e80-thumbnail.webp">
+</div>
+
+<div class="messages" id="messages"></div>
+
+<div class="signature">VESTO</div>
+</div>
+
+<script>
+const overlay=document.getElementById("overlay");
+const chatBox=document.getElementById("chatBox");
+const photo=document.getElementById("mainPhoto");
+const container=document.getElementById("messages");
+
+const texts=[
+"اسرا...",
+"بعضی آدم‌ها فقط وارد زندگی نمیشن، نور میارن با خودشون.",
+"کنار تو، حتی سکوت هم آرامشه.",
+"این عکس فقط یه لحظه‌ست، ولی حسی که دارم فراتر از زمانه.",
+"اگه دوباره انتخاب کنم… باز هم تو."
+];
+
+let index=0;
+
+overlay.addEventListener("click",()=>{
+overlay.style.opacity="0";
+setTimeout(()=>overlay.style.display="none",600);
+chatBox.classList.add("active");
+
+setTimeout(()=>{
+photo.classList.add("show");
+},800);
+
+setTimeout(addMessage,2200);
+});
+
+function showTyping(callback){
+const typing=document.createElement("div");
+typing.classList.add("typing");
+typing.innerHTML='<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+container.appendChild(typing);
+container.scrollTop=container.scrollHeight;
+setTimeout(()=>{typing.remove();callback();},900);
+}
+
+function addMessage(){
+if(index>=texts.length) return;
+showTyping(()=>{
+const msg=document.createElement("div");
+msg.classList.add("message");
+msg.innerText=texts[index];
+container.appendChild(msg);
+setTimeout(()=>msg.classList.add("show"),50);
+index++;
+setTimeout(addMessage,1200);
+});
+}
+</script>
+
+</body>
+</html>
